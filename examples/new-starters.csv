@@ -1,0 +1,4 @@
+GivenName,Surname,Department,JobTitle,UsageLocation,ManagerUpn,EmployeeId,StartDate
+Priya,Shah,Finance,Accounts Assistant,GB,sarah.khan@contoso.co.uk,E1042,2026-12-07
+José,Núñez García,Operations,Warehouse Coordinator,ES,lucia.ortega@contoso.co.uk,E1043,2026-12-07
+Tom,O'Neill,Sales,Account Executive,GB,james.lee@contoso.co.uk,E1044,2026-12-14

@@ -1,0 +1,16 @@
+{
+  "$comment": "Fake AD export used by the stale-object tests. lastLogonUtc is converted to the lastLogonTimestamp FILETIME the real cmdlet returns. Reference date for the tests: 2026-11-20.",
+  "users": [
+    { "Name": "Alice Morgan",   "SamAccountName": "amorgan",      "lastLogonUtc": "2026-11-18T08:10:00Z", "whenCreated": "2023-02-01T09:00:00Z", "DistinguishedName": "CN=Alice Morgan,OU=Staff,DC=contoso,DC=local" },
+    { "Name": "Ben Carter",     "SamAccountName": "bcarter",      "lastLogonUtc": "2026-06-02T17:45:00Z", "whenCreated": "2021-09-14T09:00:00Z", "DistinguishedName": "CN=Ben Carter,OU=Staff,DC=contoso,DC=local" },
+    { "Name": "Chloe Dubois",   "SamAccountName": "cdubois",      "lastLogonUtc": null,                   "whenCreated": "2026-11-16T09:00:00Z", "DistinguishedName": "CN=Chloe Dubois,OU=Staff,DC=contoso,DC=local" },
+    { "Name": "Daniel Evans",   "SamAccountName": "devans",       "lastLogonUtc": null,                   "whenCreated": "2026-03-01T09:00:00Z", "DistinguishedName": "CN=Daniel Evans,OU=Staff,DC=contoso,DC=local" },
+    { "Name": "Backup Service", "SamAccountName": "svc_backup",   "lastLogonUtc": "2025-01-01T00:00:00Z", "whenCreated": "2019-01-01T00:00:00Z", "DistinguishedName": "CN=Backup Service,OU=Service,DC=contoso,DC=local" },
+    { "Name": "Elena <b>Ruiz</b>", "SamAccountName": "eruiz",     "lastLogonUtc": "2026-08-21T12:00:00Z", "whenCreated": "2022-05-05T09:00:00Z", "DistinguishedName": "CN=Elena Ruiz,OU=Staff,DC=contoso,DC=local" }
+  ],
+  "computers": [
+    { "Name": "LDN-LT-0457", "SamAccountName": "LDN-LT-0457$", "lastLogonUtc": "2026-11-19T07:00:00Z", "whenCreated": "2024-01-10T09:00:00Z", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=LDN-LT-0457,OU=Laptops,DC=contoso,DC=local" },
+    { "Name": "LDN-DT-0031", "SamAccountName": "LDN-DT-0031$", "lastLogonUtc": "2026-04-30T16:20:00Z", "whenCreated": "2019-03-03T09:00:00Z", "OperatingSystem": "Windows 10 Pro",  "DistinguishedName": "CN=LDN-DT-0031,OU=Desktops,DC=contoso,DC=local" },
+    { "Name": "MAD-LT-0099", "SamAccountName": "MAD-LT-0099$", "lastLogonUtc": "2026-08-22T09:00:00Z", "whenCreated": "2023-06-01T09:00:00Z", "OperatingSystem": "Windows 11 Pro", "DistinguishedName": "CN=MAD-LT-0099,OU=Laptops,DC=contoso,DC=local" }
+  ]
+}
