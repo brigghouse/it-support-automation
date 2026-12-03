@@ -1,0 +1,172 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PESTER_VERSION: 5.7.1
+  PSSA_VERSION: 1.25.0
+
+jobs:
+  pester:
+    name: Pester (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Pester
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -RequiredVersion $env:PESTER_VERSION -Scope CurrentUser -Force -SkipPublisherCheck
+
+      - name: Run tests with coverage
+        shell: pwsh
+        run: ./tools/Invoke-Tests.ps1 -CI -MinimumCoverage 75
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pester-${{ matrix.os }}
+          path: test-results/
+          if-no-files-found: warn
+
+  psscriptanalyzer:
+    name: PSScriptAnalyzer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -RequiredVersion $env:PSSA_VERSION -Scope CurrentUser -Force
+
+      - name: Lint
+        shell: pwsh
+        run: ./tools/Invoke-Lint.ps1
+
+  pytest:
+    name: pytest (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.10'
+          - os: ubuntu-latest
+            python: '3.13'
+          - os: macos-latest
+            python: '3.13'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install test tools
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run pytest
+        run: |
+          python -m pytest --cov=supportdiag --cov-report=term --cov-report=xml:test-results/py-coverage.xml \
+            --junitxml=test-results/pytest.xml | tee pytest.log
+          {
+            echo "### pytest on ${{ matrix.os }}, Python ${{ matrix.python }}"
+            echo ''
+            echo '```text'
+            tail -n 3 pytest.log
+            grep -E '^TOTAL' pytest.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  markdownlint:
+    name: markdownlint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+
+  spellcheck:
+    name: Spell check (English docs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install codespell
+        run: python -m pip install -r requirements-dev.txt
+      - name: codespell
+        run: codespell
+
+  actionlint:
+    name: actionlint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7 # v2.2.0
+
+  summary:
+    name: Summary
+    if: always()
+    needs: [pester, psscriptanalyzer, pytest, markdownlint, spellcheck, actionlint]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write job summary table
+        env:
+          PESTER: ${{ needs.pester.result }}
+          PSSA: ${{ needs.psscriptanalyzer.result }}
+          PYTEST: ${{ needs.pytest.result }}
+          MDLINT: ${{ needs.markdownlint.result }}
+          SPELL: ${{ needs.spellcheck.result }}
+          ACTIONLINT: ${{ needs.actionlint.result }}
+        run: |
+          {
+            echo '## CI summary'
+            echo ''
+            echo '| Check | What it covers | Result |'
+            echo '| --- | --- | --- |'
+            echo "| Pester | PowerShell module on Windows and Ubuntu, line coverage gate 75 % | $PESTER |"
+            echo "| PSScriptAnalyzer | Zero findings; suppressions must carry a justification | $PSSA |"
+            echo "| pytest | Linux/macOS scripts on Ubuntu and macOS | $PYTEST |"
+            echo "| markdownlint | All Markdown | $MDLINT |"
+            echo "| codespell | English docs and code | $SPELL |"
+            echo "| actionlint | This workflow | $ACTIONLINT |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for r in "$PESTER" "$PSSA" "$PYTEST" "$MDLINT" "$SPELL" "$ACTIONLINT"; do
+            if [ "$r" != "success" ]; then
+              echo "At least one check did not succeed: $r"
+              exit 1
+            fi
+          done
