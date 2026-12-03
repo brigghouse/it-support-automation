@@ -120,7 +120,7 @@ python3 -m supportdiag.collect_logs --ticket INC-20417 --path ~/app.log
   `SecureString`. Tests check they never reach the audit log or any output
   stream. The audit writer refuses keys named like `password` or `token`.
 - **Leaver order**: block sign-in, revoke sessions, convert the mailbox to
-  shared, then remove licences, and only if the conversion worked, because
+  shared and hide it from the address list, then remove licences, and only if the conversion worked, because
   removing the licence from a user mailbox starts deleting its data.
 - **Mover** only removes groups that the department map manages; project
   groups and all-staff groups are never touched. `-KeepPreviousAccess`

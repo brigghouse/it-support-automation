@@ -107,7 +107,7 @@ Describe 'Disable-SOUserLeaver' {
         Mock -ModuleName SupportOps Get-MgUserLicenseDetail { @((Get-LicenceDetail 'SPB'), (Get-LicenceDetail 'POWER_BI_PRO')) }
         Mock -ModuleName SupportOps Update-MgUser { $script:calls.Add('BlockSignIn') }
         Mock -ModuleName SupportOps Revoke-MgUserSignInSession { $script:calls.Add('Revoke'); $true }
-        Mock -ModuleName SupportOps Set-Mailbox { $script:calls.Add('SharedMailbox') }
+        Mock -ModuleName SupportOps Set-Mailbox { $script:calls.Add($(if ($Type) { 'SharedMailbox' } else { 'HideFromGal' })) }
         Mock -ModuleName SupportOps Set-MailboxAutoReplyConfiguration { $script:calls.Add('OOO') }
         Mock -ModuleName SupportOps Add-MailboxPermission { $script:calls.Add('Delegate') }
         Mock -ModuleName SupportOps Remove-MgGroupMemberByRef { $script:calls.Add("RemoveGroup:$GroupId") }
@@ -118,13 +118,14 @@ Describe 'Disable-SOUserLeaver' {
         $r = Disable-SOUserLeaver -Identity 'tom.reed@contoso.co.uk' -TicketId 'SR-10501' -DelegateMailboxTo 'sarah.khan@contoso.co.uk' `
             -AuditLogPath $script:audit -Confirm:$false
         $r.Status | Should -Be 'Completed'
-        $script:calls | Should -Be @('BlockSignIn', 'Revoke', 'SharedMailbox', 'OOO', 'Delegate', 'RemoveGroup:id-SG-AllStaff', 'RemoveGroup:id-SG-Finance', 'RemoveLicences')
+        $script:calls | Should -Be @('BlockSignIn', 'Revoke', 'SharedMailbox', 'HideFromGal', 'OOO', 'Delegate', 'RemoveGroup:id-SG-AllStaff', 'RemoveGroup:id-SG-Finance', 'RemoveLicences')
     }
 
     It 'blocks sign-in, converts to shared and removes every licence' {
         $null = Disable-SOUserLeaver -Identity 'tom.reed@contoso.co.uk' -TicketId 'SR-1' -AuditLogPath $script:audit -Confirm:$false
         Should -Invoke -ModuleName SupportOps Update-MgUser -ParameterFilter { $BodyParameter.accountEnabled -eq $false -and $UserId -eq 'leaver-id' }
         Should -Invoke -ModuleName SupportOps Set-Mailbox -ParameterFilter { $Type -eq 'Shared' -and $Identity -eq 'tom.reed@contoso.co.uk' }
+        Should -Invoke -ModuleName SupportOps Set-Mailbox -ParameterFilter { $HiddenFromAddressListsEnabled -eq $true }
         Should -Invoke -ModuleName SupportOps Set-MgUserLicense -ParameterFilter { ($RemoveLicenses -join ',') -eq 'sku-SPB,sku-POWER_BI_PRO' }
     }
 
@@ -137,7 +138,7 @@ Describe 'Disable-SOUserLeaver' {
     }
 
     It 'keeps the licences if the mailbox could not be converted (protects mailbox data)' {
-        Mock -ModuleName SupportOps Set-Mailbox { throw 'The operation could not be performed because object could not be found' }
+        Mock -ModuleName SupportOps Set-Mailbox { throw 'The operation could not be performed because object could not be found' } -ParameterFilter { $Type -eq 'Shared' }
         $r = Disable-SOUserLeaver -Identity 'tom.reed@contoso.co.uk' -TicketId 'SR-2' -AuditLogPath $script:audit -Confirm:$false -WarningAction SilentlyContinue
         Should -Invoke -ModuleName SupportOps Set-MgUserLicense -Times 0 -Exactly
         ($r.Steps | Where-Object Step -EQ 'Remove licences').Status | Should -Be 'Skipped'

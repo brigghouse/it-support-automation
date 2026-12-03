@@ -28,7 +28,7 @@ $stubs = @{
     'Set-MgUserLicense'                 = 'param([string]$UserId, [object[]]$AddLicenses, [object[]]$RemoveLicenses)'
     'Set-MgUserManagerByRef'            = 'param([string]$UserId, [hashtable]$BodyParameter)'
     # ExchangeOnlineManagement
-    'Set-Mailbox'                       = 'param([string]$Identity, [string]$Type)'
+    'Set-Mailbox'                       = 'param([string]$Identity, [string]$Type, [bool]$HiddenFromAddressListsEnabled)'
     'Set-MailboxAutoReplyConfiguration' = 'param([string]$Identity, [string]$AutoReplyState, [string]$InternalMessage, [string]$ExternalMessage, [string]$ExternalAudience)'
     'Add-MailboxPermission'             = 'param([string]$Identity, [string]$User, [string[]]$AccessRights, [string]$InheritanceType, [bool]$AutoMapping)'
     # ActiveDirectory (RSAT)

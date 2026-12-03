@@ -11,7 +11,8 @@ function Disable-SOUserLeaver {
              trail, so access can be restored if HR reverses the decision).
           2. Block sign-in (accountEnabled = false).
           3. Revoke refresh tokens and session cookies.
-          4. Convert the mailbox to a shared mailbox.
+          4. Convert the mailbox to a shared mailbox and hide it from the
+             global address list, so colleagues stop picking the leaver.
           5. Set the automatic reply.
           6. Optionally give the manager Full Access to the mailbox.
           7. Remove group memberships.
@@ -101,6 +102,9 @@ function Disable-SOUserLeaver {
         # 4. Shared mailbox
         $converted = Invoke-SOStep -Caller $PSCmdlet -Context $context -StepName 'Convert mailbox to shared' -StepTarget $Identity -Action {
             Set-Mailbox -Identity $Identity -Type Shared -ErrorAction Stop
+        }
+        $null = Invoke-SOStep -Caller $PSCmdlet -Context $context -StepName 'Hide from address lists' -StepTarget $Identity -Action {
+            Set-Mailbox -Identity $Identity -HiddenFromAddressListsEnabled $true -ErrorAction Stop
         }
 
         # 5. Automatic reply
