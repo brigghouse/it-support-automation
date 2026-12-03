@@ -127,8 +127,10 @@ Describe 'Export-SODeviceHealthReport' {
     }
 
     It 'HTML-encodes values that come from the device' {
+        $raw = Get-Content (Join-Path $script:fixtures 'device-raw-unhealthy.json') -Raw | ConvertFrom-Json
+        $raw.Processes += [pscustomobject]@{ Name = '<script>alert(1)</script>'; Id = 6666; CPU = 12.0; WorkingSet64 = 10485760 }
         $path = Join-Path $TestDrive 'health2.html'
-        $null = $script:h | Export-SODeviceHealthReport -Path $path
+        $null = ConvertTo-SODeviceHealth -RawData $raw -AsOf $script:asOf | Export-SODeviceHealthReport -Path $path
         Get-Content -LiteralPath $path -Raw | Should -Match '&lt;script&gt;alert\(1\)&lt;/script&gt;'
     }
 

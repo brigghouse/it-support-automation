@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device health - LDN-LT-0457</title><style>:root { --ink:#1d2433; --muted:#5b6475; --line:#dfe3ea; --bg:#f6f7f9; --card:#fff;
+        --pass:#1f7a4d; --pass-bg:#e5f4ec; --warn:#8a5a00; --warn-bg:#fdf1d8;
+        --fail:#b42318; --fail-bg:#fde8e6; --na:#5b6475; --na-bg:#eef0f3; }
+* { box-sizing: border-box; }
+body { margin:0; padding:32px; background:var(--bg); color:var(--ink);
+       font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; }
+header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:20px; }
+h1 { font-size:22px; margin:0 0 4px; }
+h2 { font-size:15px; margin:0 0 10px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+.meta { color:var(--muted); font-size:13px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-bottom:16px; }
+.grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:16px; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+.kpi b { display:block; font-size:20px; }
+.kpi span { color:var(--muted); font-size:12px; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:12px; color:var(--muted); font-weight:600; }
+tr:last-child td { border-bottom:none; }
+.badge { display:inline-block; min-width:64px; text-align:center; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+.Pass { color:var(--pass); background:var(--pass-bg); }
+.Warn { color:var(--warn); background:var(--warn-bg); }
+.Fail { color:var(--fail); background:var(--fail-bg); }
+.NotApplicable, .Unknown { color:var(--na); background:var(--na-bg); }
+.overall { font-size:14px; padding:6px 14px; }
+.advice { color:var(--muted); }
+.num { text-align:right; font-variant-numeric: tabular-nums; }
+footer { color:var(--muted); font-size:12px; margin-top:8px; }</style></head><body><main>
+<header><div>
+<h1>Device health: LDN-LT-0457</h1>
+<div class="meta">Microsoft Windows 11 Pro 10.0.26100 &middot; collected 2026-11-20 08:58 UTC &middot; Ticket INC-20417</div>
+</div><span class="badge overall Fail">Overall: Fail</span></header>
+<section class="grid">
+<div class="kpi"><b>3</b><span>checks failing</span></div>
+<div class="kpi"><b>3</b><span>warnings</span></div>
+<div class="kpi"><b>5</b><span>checks passing</span></div>
+<div class="kpi"><b>22.1 d</b><span>uptime</span></div>
+</section>
+<section class="card"><h2>Checks</h2><table><tr><th>Status</th><th>Area</th><th>Check</th><th>Value</th><th>What to do</th></tr>
+<tr><td><span class="badge Fail">Fail</span></td><td>Security</td><td>Windows Update</td><td>KB5065426 installed 71 days ago; 3 pending</td><td class="advice">Check Settings &gt; Windows Update for errors; check the device in Intune &gt; Windows updates reports.</td></tr>
+<tr><td><span class="badge Fail">Fail</span></td><td>Security</td><td>BitLocker C:</td><td>Off / FullyEncrypted (100%)</td><td class="advice">OS drive not protected. If suspended after a BIOS update, resume protection; otherwise check the Intune BitLocker policy and escalate to second line.</td></tr>
+<tr><td><span class="badge Fail">Fail</span></td><td>Storage</td><td>Free space C:</td><td>13.5 GB free of 237.8 GB (5.7%)</td><td class="advice">Very low space: run Disk Clean-up / Storage Sense, clear Downloads and temp, check OneDrive Files On-Demand.</td></tr>
+<tr><td><span class="badge Warn">Warn</span></td><td>Security</td><td>Defender signatures</td><td>5.1 days old</td><td class="advice">Run Update-MpSignature; if it fails check proxy/WSUS settings.</td></tr>
+<tr><td><span class="badge Warn">Warn</span></td><td>System</td><td>Uptime</td><td>22.1 days (last boot 2026-10-29 07:41 UTC)</td><td class="advice">Ask the user to restart (Start &gt; Power &gt; Restart, not Shut down - Fast Startup keeps the session).</td></tr>
+<tr><td><span class="badge Warn">Warn</span></td><td>System</td><td>Pending reboot</td><td>Component Based Servicing, Windows Update</td><td class="advice">Restart to finish installing updates.</td></tr>
+<tr><td><span class="badge Pass">Pass</span></td><td>Network</td><td>IP address</td><td>Wi-Fi: 192.168.1.47 via 192.168.1.1</td><td class="advice"></td></tr>
+<tr><td><span class="badge Pass">Pass</span></td><td>Network</td><td>DNS servers</td><td>192.168.1.1</td><td class="advice"></td></tr>
+<tr><td><span class="badge Pass">Pass</span></td><td>Security</td><td>Defender antivirus</td><td>Enabled</td><td class="advice"></td></tr>
+<tr><td><span class="badge Pass">Pass</span></td><td>Security</td><td>Real-time protection</td><td>On</td><td class="advice"></td></tr>
+<tr><td><span class="badge Pass">Pass</span></td><td>Storage</td><td>Free space D:</td><td>291 GB free of 465.8 GB (62.5%)</td><td class="advice"></td></tr>
+</table></section>
+<section class="card"><h2>Top processes by CPU time</h2><table><tr><th>Process</th><th class="num">PID</th><th class="num">CPU (s)</th><th class="num">Memory (MB)</th></tr>
+<tr><td>Teams</td><td class="num">11284</td><td class="num">5821.4</td><td class="num">1229</td></tr>
+<tr><td>OneDrive</td><td class="num">9120</td><td class="num">3307.9</td><td class="num">384</td></tr>
+<tr><td>chrome</td><td class="num">7744</td><td class="num">2950.2</td><td class="num">900</td></tr>
+<tr><td>MsMpEng</td><td class="num">4012</td><td class="num">1880.7</td><td class="num">304</td></tr>
+<tr><td>OUTLOOK</td><td class="num">13360</td><td class="num">1204.5</td><td class="num">560</td></tr>
+<tr><td>explorer</td><td class="num">6080</td><td class="num">640.1</td><td class="num">200</td></tr>
+<tr><td>SearchHost</td><td class="num">8812</td><td class="num">301.8</td><td class="num">150</td></tr>
+</table></section>
+<section class="card"><h2>Network</h2><table><tr><th>Interface</th><th>Status</th><th>IPv4</th><th>Gateway</th><th>DNS</th></tr>
+<tr><td>Wi-Fi</td><td>Up</td><td>192.168.1.47</td><td>192.168.1.1</td><td>192.168.1.1</td></tr>
+<tr><td>Ethernet</td><td>Down</td><td>169.254.12.9</td><td></td><td></td></tr>
+</table></section>
+<footer>Generated by SupportOps Get-SODeviceHealth. Contains no passwords or personal files; safe to attach to the ticket.</footer>
+</main></body></html>
+

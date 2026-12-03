@@ -33,8 +33,7 @@
     { "Name": "MsMpEng", "Id": 4012, "CPU": 1880.7, "WorkingSet64": 318767104 },
     { "Name": "OUTLOOK", "Id": 13360, "CPU": 1204.5, "WorkingSet64": 587202560 },
     { "Name": "explorer", "Id": 6080, "CPU": 640.1, "WorkingSet64": 209715200 },
-    { "Name": "SearchHost", "Id": 8812, "CPU": 301.8, "WorkingSet64": 157286400 },
-    { "Name": "<script>alert(1)</script>", "Id": 6666, "CPU": 12.0, "WorkingSet64": 10485760 }
+    { "Name": "SearchHost", "Id": 8812, "CPU": 301.8, "WorkingSet64": 157286400 }
   ],
   "Network": [
     {
