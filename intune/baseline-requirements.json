@@ -1,0 +1,271 @@
+{
+  "$comment": "Settings the Windows policies in this folder must contain. Checked in CI by tests/Intune.Tests.ps1 via Test-SOIntunePolicyBaseline.",
+  "requirements": [
+    {
+      "id": "CMP-01",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "bitLockerEnabled",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Device must report BitLocker on to be compliant"
+    },
+    {
+      "id": "CMP-02",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "secureBootEnabled",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Secure Boot blocks boot-level malware"
+    },
+    {
+      "id": "CMP-03",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "storageRequireEncryption",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Data at rest must be encrypted"
+    },
+    {
+      "id": "CMP-04",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "activeFirewallRequired",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Firewall must be on"
+    },
+    {
+      "id": "CMP-05",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "defenderEnabled",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Antivirus must be on"
+    },
+    {
+      "id": "CMP-06",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "rtpEnabled",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Real-time protection must be on"
+    },
+    {
+      "id": "CMP-07",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "signatureOutOfDate",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Out-of-date signatures make the device non-compliant"
+    },
+    {
+      "id": "CMP-08",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "tpmRequired",
+      "operator": "eq",
+      "expected": true,
+      "reason": "TPM needed for BitLocker and Windows Hello"
+    },
+    {
+      "id": "CMP-09",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "passwordRequired",
+      "operator": "eq",
+      "expected": true,
+      "reason": "A sign-in password is required"
+    },
+    {
+      "id": "CMP-10",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "passwordMinimumLength",
+      "operator": "ge",
+      "expected": 12,
+      "reason": "NCSC guidance favours longer passwords over complexity rules"
+    },
+    {
+      "id": "CMP-11",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "passwordMinutesOfInactivityBeforeLock",
+      "operator": "le",
+      "expected": 15,
+      "reason": "Screen locks within 15 minutes"
+    },
+    {
+      "id": "CMP-12",
+      "policyType": "#microsoft.graph.windows10CompliancePolicy",
+      "path": "osMinimumVersion",
+      "operator": "in",
+      "expected": [
+        "10.0.19045",
+        "10.0.22631",
+        "10.0.26100"
+      ],
+      "reason": "Only supported Windows builds"
+    },
+    {
+      "id": "BL-01",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "bitLockerEncryptDevice",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Encrypt the device silently"
+    },
+    {
+      "id": "BL-02",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "bitLockerSystemDrivePolicy.encryptionMethod",
+      "operator": "in",
+      "expected": [
+        "xtsAes128",
+        "xtsAes256"
+      ],
+      "reason": "XTS-AES for internal drives"
+    },
+    {
+      "id": "BL-03",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "bitLockerSystemDrivePolicy.startupAuthenticationRequired",
+      "operator": "eq",
+      "expected": true,
+      "reason": "TPM-based startup authentication"
+    },
+    {
+      "id": "BL-04",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "bitLockerSystemDrivePolicy.recoveryOptions.enableRecoveryInformationSaveToStore",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Recovery key escrowed to Entra ID so the desk can help a locked-out user"
+    },
+    {
+      "id": "BL-05",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "bitLockerSystemDrivePolicy.recoveryOptions.enableBitLockerAfterRecoveryInformationToStore",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Do not encrypt until the key is escrowed"
+    },
+    {
+      "id": "BL-06",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "bitLockerRecoveryPasswordRotation",
+      "operator": "in",
+      "expected": [
+        "enabledForAzureAd",
+        "enabledForAzureAdAndHybrid"
+      ],
+      "reason": "Rotate the recovery password after it is used"
+    },
+    {
+      "id": "FW-01",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "firewallProfileDomain.firewallEnabled",
+      "operator": "eq",
+      "expected": "allowed",
+      "reason": "Firewall on: domain profile"
+    },
+    {
+      "id": "FW-02",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "firewallProfilePrivate.firewallEnabled",
+      "operator": "eq",
+      "expected": "allowed",
+      "reason": "Firewall on: private profile"
+    },
+    {
+      "id": "FW-03",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "firewallProfilePublic.firewallEnabled",
+      "operator": "eq",
+      "expected": "allowed",
+      "reason": "Firewall on: public profile (cafes, hotels)"
+    },
+    {
+      "id": "FW-04",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "firewallProfilePublic.inboundConnectionsBlocked",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Block unsolicited inbound on public networks"
+    },
+    {
+      "id": "DEF-01",
+      "policyType": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "path": "defenderTamperProtection",
+      "operator": "eq",
+      "expected": "enable",
+      "reason": "Stop malware or users turning Defender off"
+    },
+    {
+      "id": "DEF-02",
+      "policyType": "#microsoft.graph.windows10GeneralConfiguration",
+      "path": "defenderRequireRealTimeMonitoring",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Real-time protection enforced"
+    },
+    {
+      "id": "DEF-03",
+      "policyType": "#microsoft.graph.windows10GeneralConfiguration",
+      "path": "defenderRequireCloudProtection",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Cloud-delivered protection enforced"
+    },
+    {
+      "id": "DEF-04",
+      "policyType": "#microsoft.graph.windows10GeneralConfiguration",
+      "path": "defenderPotentiallyUnwantedAppAction",
+      "operator": "eq",
+      "expected": "block",
+      "reason": "Block potentially unwanted apps"
+    },
+    {
+      "id": "DEF-05",
+      "policyType": "#microsoft.graph.windows10GeneralConfiguration",
+      "path": "defenderSignatureUpdateIntervalInHours",
+      "operator": "le",
+      "expected": 8,
+      "reason": "Signatures checked at least three times a day"
+    },
+    {
+      "id": "DEF-06",
+      "policyType": "#microsoft.graph.windows10GeneralConfiguration",
+      "path": "defenderBlockEndUserAccess",
+      "operator": "eq",
+      "expected": false,
+      "reason": "Users can see Defender alerts and report them"
+    },
+    {
+      "id": "PWD-01",
+      "policyType": "#microsoft.graph.windows10GeneralConfiguration",
+      "path": "passwordRequired",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Local sign-in password required"
+    },
+    {
+      "id": "PWD-02",
+      "policyType": "#microsoft.graph.windows10GeneralConfiguration",
+      "path": "passwordBlockSimple",
+      "operator": "eq",
+      "expected": true,
+      "reason": "Block 1234 / 1111 style passwords and PINs"
+    },
+    {
+      "id": "PWD-03",
+      "policyType": "#microsoft.graph.windows10GeneralConfiguration",
+      "path": "passwordMinimumLength",
+      "operator": "ge",
+      "expected": 12,
+      "reason": "Minimum length 12"
+    },
+    {
+      "id": "PWD-04",
+      "policyType": "#microsoft.graph.windows10GeneralConfiguration",
+      "path": "passwordMinutesOfInactivityBeforeScreenTimeout",
+      "operator": "le",
+      "expected": 15,
+      "reason": "Screen locks within 15 minutes"
+    }
+  ]
+}
