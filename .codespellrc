@@ -1,0 +1,6 @@
+[codespell]
+# English spell check. Spanish-only files are skipped; Spanish words that
+# appear in the bilingual tickets are listed in .codespell-ignore.
+skip = *.es.md,./.git,./test-results,*.png,*.json,./node_modules
+ignore-words = .codespell-ignore
+check-hidden = false

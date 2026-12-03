@@ -1,0 +1,14 @@
+{
+  // Lint every Markdown file except generated or third-party output.
+  "globs": ["**/*.md"],
+  "ignores": ["test-results/**", "node_modules/**"],
+  "config": {
+    "default": true,
+    // Tables and long URLs make a hard line limit unhelpful in docs.
+    "MD013": false,
+    // Tickets repeat headings such as "English" under different parents.
+    "MD024": { "siblings_only": true },
+    // Allow <details> and <br> in the README.
+    "MD033": { "allowed_elements": ["details", "summary", "br", "img"] }
+  }
+}
