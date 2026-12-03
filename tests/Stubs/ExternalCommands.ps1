@@ -2,11 +2,12 @@
     Stand-ins for the external cmdlets SupportOps calls (Microsoft Graph,
     Exchange Online, ActiveDirectory, SecretManagement).
 
-    Pester can only Mock a command that exists. CI runners do not have these
-    modules (and must never talk to a real tenant), so each stub is defined
-    only when the real command is missing. Every stub throws if it is ever
-    called without a Mock, which makes an un-mocked external call fail the
-    test loudly instead of silently passing.
+    Pester can only Mock a command that exists. The stubs are defined as
+    global functions every time, even where the real module is installed:
+    functions take precedence over cmdlets, so a test run on an admin
+    workstation that is signed in to a real tenant still cannot reach it.
+    Every stub throws if it is called without a Mock, so an un-mocked
+    external call fails the test loudly instead of silently passing.
 
     Parameter names match the real cmdlets so ParameterFilter and
     Should -Invoke assertions check the same arguments production code sends.
@@ -41,8 +42,6 @@ $stubs = @{
 }
 
 foreach ($name in $stubs.Keys) {
-    if (-not (Get-Command -Name $name -ErrorAction SilentlyContinue)) {
-        $body = "[CmdletBinding()] $($stubs[$name]) throw 'Stub $name was called without a Mock.'"
-        Set-Item -Path "function:global:$name" -Value ([scriptblock]::Create($body))
-    }
+    $body = "[CmdletBinding()] $($stubs[$name]) throw 'Stub $name was called without a Mock.'"
+    Set-Item -Path "function:global:$name" -Value ([scriptblock]::Create($body))
 }
