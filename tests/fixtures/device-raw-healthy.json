@@ -1,0 +1,42 @@
+{
+  "CollectedUtc": "2026-11-20T08:55:00Z",
+  "ComputerName": "MAD-LT-0112",
+  "Platform": "Windows",
+  "OperatingSystem": {
+    "Caption": "Microsoft Windows 11 Enterprise",
+    "Version": "10.0.26100",
+    "BuildNumber": "26100",
+    "LastBootUpTime": "2026-11-18T07:30:00Z"
+  },
+  "Disks": [
+    { "DeviceID": "C:", "Size": 511101108224, "FreeSpace": 286102519808, "FileSystem": "NTFS" }
+  ],
+  "PendingReboot": { "ComponentBasedServicing": false, "WindowsUpdate": false, "PendingFileRename": false },
+  "WindowsUpdate": { "LastInstalledUtc": "2026-11-12T02:00:00Z", "LastInstalledKb": "KB5070773", "PendingCount": 0 },
+  "BitLocker": [
+    { "MountPoint": "C:", "VolumeType": "OperatingSystem", "ProtectionStatus": "On", "VolumeStatus": "FullyEncrypted", "EncryptionPercentage": 100 }
+  ],
+  "Defender": {
+    "AMServiceEnabled": true,
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "IsTamperProtected": true,
+    "AntivirusSignatureLastUpdated": "2026-11-20T04:10:00Z",
+    "QuickScanAge": 0
+  },
+  "Processes": [
+    { "Name": "Teams", "Id": 5120, "CPU": 410.2, "WorkingSet64": 734003200 },
+    { "Name": "OUTLOOK", "Id": 7320, "CPU": 215.9, "WorkingSet64": 419430400 }
+  ],
+  "Network": [
+    {
+      "InterfaceAlias": "Ethernet",
+      "Description": "Intel(R) Ethernet Connection I219-LM",
+      "Status": "Up",
+      "IPv4Address": ["10.20.4.112"],
+      "IPv4DefaultGateway": ["10.20.4.1"],
+      "DNSServer": ["10.20.0.10", "10.20.0.11"]
+    }
+  ],
+  "CollectionNotes": []
+}

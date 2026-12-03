@@ -1,0 +1,58 @@
+{
+  "CollectedUtc": "2026-11-20T08:58:12Z",
+  "ComputerName": "LDN-LT-0457",
+  "Platform": "Windows",
+  "OperatingSystem": {
+    "Caption": "Microsoft Windows 11 Pro",
+    "Version": "10.0.26100",
+    "BuildNumber": "26100",
+    "LastBootUpTime": "2026-10-29T07:41:00Z"
+  },
+  "Disks": [
+    { "DeviceID": "C:", "Size": 255369510912, "FreeSpace": 14495514624, "FileSystem": "NTFS" },
+    { "DeviceID": "D:", "Size": 500105216000, "FreeSpace": 312475648000, "FileSystem": "NTFS" }
+  ],
+  "PendingReboot": { "ComponentBasedServicing": true, "WindowsUpdate": true, "PendingFileRename": false },
+  "WindowsUpdate": { "LastInstalledUtc": "2026-09-10T03:12:00Z", "LastInstalledKb": "KB5065426", "PendingCount": 3 },
+  "BitLocker": [
+    { "MountPoint": "C:", "VolumeType": "OperatingSystem", "ProtectionStatus": "Off", "VolumeStatus": "FullyEncrypted", "EncryptionPercentage": 100 },
+    { "MountPoint": "D:", "VolumeType": "Data", "ProtectionStatus": "On", "VolumeStatus": "FullyEncrypted", "EncryptionPercentage": 100 }
+  ],
+  "Defender": {
+    "AMServiceEnabled": true,
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "IsTamperProtected": true,
+    "AntivirusSignatureLastUpdated": "2026-11-15T06:00:00Z",
+    "QuickScanAge": 6
+  },
+  "Processes": [
+    { "Name": "Teams", "Id": 11284, "CPU": 5821.4, "WorkingSet64": 1288490188 },
+    { "Name": "OneDrive", "Id": 9120, "CPU": 3307.9, "WorkingSet64": 402653184 },
+    { "Name": "chrome", "Id": 7744, "CPU": 2950.2, "WorkingSet64": 943718400 },
+    { "Name": "MsMpEng", "Id": 4012, "CPU": 1880.7, "WorkingSet64": 318767104 },
+    { "Name": "OUTLOOK", "Id": 13360, "CPU": 1204.5, "WorkingSet64": 587202560 },
+    { "Name": "explorer", "Id": 6080, "CPU": 640.1, "WorkingSet64": 209715200 },
+    { "Name": "SearchHost", "Id": 8812, "CPU": 301.8, "WorkingSet64": 157286400 },
+    { "Name": "<script>alert(1)</script>", "Id": 6666, "CPU": 12.0, "WorkingSet64": 10485760 }
+  ],
+  "Network": [
+    {
+      "InterfaceAlias": "Wi-Fi",
+      "Description": "Intel(R) Wi-Fi 6E AX211 160MHz",
+      "Status": "Up",
+      "IPv4Address": ["192.168.1.47"],
+      "IPv4DefaultGateway": ["192.168.1.1"],
+      "DNSServer": ["192.168.1.1"]
+    },
+    {
+      "InterfaceAlias": "Ethernet",
+      "Description": "Realtek USB GbE Family Controller",
+      "Status": "Down",
+      "IPv4Address": ["169.254.12.9"],
+      "IPv4DefaultGateway": [],
+      "DNSServer": []
+    }
+  ],
+  "CollectionNotes": []
+}

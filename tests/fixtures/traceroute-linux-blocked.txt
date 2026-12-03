@@ -1,0 +1,7 @@
+traceroute to vpn.contoso.co.uk (203.0.113.10), 20 hops max, 60 byte packets
+ 1  192.168.0.1  1.204 ms  1.118 ms  1.090 ms
+ 2  10.53.0.1  8.611 ms  8.902 ms  9.114 ms
+ 3  198.51.100.7  10.233 ms  10.410 ms  10.118 ms
+ 4  * * *
+ 5  * * *
+ 6  * * *

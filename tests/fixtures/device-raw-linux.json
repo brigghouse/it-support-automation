@@ -1,0 +1,32 @@
+{
+  "CollectedUtc": "2026-11-20T08:50:00Z",
+  "ComputerName": "dev-ubuntu-07",
+  "Platform": "Linux",
+  "OperatingSystem": {
+    "Caption": "Ubuntu 24.04.3 LTS",
+    "Version": "6.8.0",
+    "BuildNumber": null,
+    "LastBootUpTime": "2026-11-19T22:00:00Z"
+  },
+  "Disks": [
+    { "DeviceID": "/", "Size": 105088212992, "FreeSpace": 8405893120, "FileSystem": null }
+  ],
+  "PendingReboot": null,
+  "WindowsUpdate": null,
+  "BitLocker": null,
+  "Defender": null,
+  "Processes": [
+    { "Name": "gnome-shell", "Id": 1820, "CPU": 922.3, "WorkingSet64": 524288000 }
+  ],
+  "Network": [
+    {
+      "InterfaceAlias": "wlp0s20f3",
+      "Description": "wlp0s20f3",
+      "Status": "Up",
+      "IPv4Address": ["192.168.0.23"],
+      "IPv4DefaultGateway": ["192.168.0.1"],
+      "DNSServer": []
+    }
+  ],
+  "CollectionNotes": ["BitLocker, Defender, Windows Update and pending-reboot checks apply to Windows only."]
+}
