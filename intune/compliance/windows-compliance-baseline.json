@@ -46,7 +46,7 @@
       "scheduledActionConfigurations": [
         {
           "actionType": "block",
-          "gracePeriodHours": 24,
+          "gracePeriodHours": 72,
           "notificationTemplateId": "",
           "notificationMessageCCList": []
         },
