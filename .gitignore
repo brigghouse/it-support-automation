@@ -1,0 +1,24 @@
+# Test and report output
+test-results/
+coverage.xml
+*.html.tmp
+reports/
+.pytest_cache/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+diag-bundle-*.zip
+logs-*.zip
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Never commit tenant data or credentials
+*.pfx
+*.cer
+.env
+audit.jsonl

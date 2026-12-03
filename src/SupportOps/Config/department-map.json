@@ -1,0 +1,27 @@
+{
+  "$comment": "Example mapping for a fictional 300-person company. Groups are Entra ID group display names; licences are SKU part numbers as returned by Get-MgSubscribedSku. The _AllStaff entry is applied to everyone and is never removed by a move.",
+  "_AllStaff": {
+    "Groups": ["SG-AllStaff", "SG-MFA-Enforced", "SG-Intune-Windows-Users"],
+    "Licences": ["SPB"]
+  },
+  "Finance": {
+    "Groups": ["SG-Finance", "SG-SharePoint-Finance", "SG-App-Sage"],
+    "Licences": ["POWER_BI_PRO"]
+  },
+  "Sales": {
+    "Groups": ["SG-Sales", "SG-SharePoint-Sales", "SG-App-HubSpot"],
+    "Licences": []
+  },
+  "Operations": {
+    "Groups": ["SG-Operations", "SG-SharePoint-Operations", "SG-Printers-Warehouse"],
+    "Licences": []
+  },
+  "People": {
+    "Groups": ["SG-People", "SG-SharePoint-People-Confidential"],
+    "Licences": []
+  },
+  "IT": {
+    "Groups": ["SG-IT", "SG-SharePoint-IT", "SG-PIM-Eligible-HelpdeskAdmin"],
+    "Licences": ["POWER_BI_PRO"]
+  }
+}
