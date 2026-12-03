@@ -1,0 +1,23 @@
+[project]
+name = "supportdiag"
+version = "0.3.0"
+description = "Redacted diagnostics and log bundles for Linux and macOS support"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ian Brighouse" }]
+
+[project.scripts]
+supportdiag-collect = "supportdiag.collect_diagnostics:main"
+supportdiag-logs = "supportdiag.collect_logs:main"
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+packages = ["supportdiag"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+pythonpath = ["python"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["supportdiag"]

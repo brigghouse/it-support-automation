@@ -1,0 +1,7 @@
+NAME                    TYPE  FSTYPE      MOUNTPOINT
+nvme0n1                 disk
+├─nvme0n1p1             part  vfat        /boot/efi
+├─nvme0n1p2             part  ext4        /boot
+└─nvme0n1p3             part  crypto_LUKS
+  └─dm_crypt-0          crypt LVM2_member
+    └─ubuntu--vg-root   lvm   ext4        /
