@@ -35,7 +35,7 @@
         PSData = @{
             Tags         = @('ServiceDesk', 'MicrosoftGraph', 'Entra', 'ActiveDirectory', 'Intune', 'Troubleshooting')
             LicenseUri   = 'https://opensource.org/licenses/MIT'
-            ReleaseNotes = 'See CHANGELOG.md'
+            ReleaseNotes = 'Portfolio release; see README.md'
         }
     }
 }
