@@ -1,5 +1,7 @@
 # it-support-automation
 
+[![ci](https://github.com/brigghouse/it-support-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/brigghouse/it-support-automation/actions/workflows/ci.yml)
+
 The scripts and service desk documents a first- or second-line support
 engineer builds in their first months on a Microsoft 365 desk:
 
